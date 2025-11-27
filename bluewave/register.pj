@@ -1,0 +1,96 @@
+<?php
+require_once "database.php";
+
+$msg = "";
+if (isset($_POST["register"])) {
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+    $password2 = $_POST["password2"];
+
+    if (empty($username) || empty($password) || empty($password2)) {
+        $msg = "Semua Kolom harus di isi!";
+    } elseif ($password !== $password2) {
+        $msg = "Konfirmasi password tidak sesuai!";
+    }elseif(strlen($password) < 6) {
+        $msg = "Password Minimal 6 Karakter!";
+    } else {
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("INSERT INTO user (username, password) VALUES (?,?)");
+        $stmt->bind_param("ss", $username, $hashpassword, );
+        $stmt->execute();
+
+        if ($conn->affected_rows > 0) {
+            $msg = "Akun Berhasil dibuat";
+        } else {
+            $msg = "Akun Tidak Berhasil Dibuat Silahkan Coba Lagi!";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        form{
+            padding: 2rem 4rem;
+            background-color: #7409ffff;
+            border: none;
+            border-radius: 12px;
+        }
+        form h2{
+            text-align: center;
+            color:#fff;
+        }
+        form input{
+            padding: 4px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+        }
+        form button{
+            display: block;
+            padding: 6px 8px ;
+            width: 100px;
+            margin-left: 35px;
+            transition: transform 0.5s;
+            font-weight: bold;
+            color: #fff;
+            background-color: #8b7ef2ff;
+            border: none;
+            border-radius: 12px;
+        }
+        form button:hover{
+            background-color: #9d66e5ff;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body>
+    <form action="" method="post">
+        <h2>Register</h2>
+        <p style="font-style:italic; color: red;"><?= $msg ?></p>
+        <input type="text" placeholder="username" name="username"><br><br>
+        <input type="password" placeholder="password" name="password"><br><br>
+        <input type="password" placeholder="konfirmasi password" name="password2"><br><br>
+        <button type="submit" name="register">Daftar</button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        form{
+            padding: 2rem 4rem;
+            background-color: rgb(96, 94, 236);
+            border: 1px solid;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+
+        }
+        form h1{
+            text-align: center;
+            color: #fff;
+            text-decoration: none;
+            padding-bottom: 12px;
+        }
+        form input{
+            border-radius: 4px;
+            border: none;
+            padding: 4px ;
+        }
+       
+        form button{
+            display: flex;
+            margin-left: 60px;
+            padding: 0.4rem ;
+            border-radius: 8px;
+            width: 50px;
+            border: none;
+            background-color: #4800ff;
+            color: #fff;
+            font-weight: bold;
+            transition: transform 0.5s;
+            display: block;
+        }
+        form button:hover{
+            background-color: #530ebc;
+            transform: translateY(-4px);
+        }
+        form button:active{
+            transform: translateY(3px);
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="post">
+        <h1>Login</h1>
+        <label for="user">Username 
+        </label><br>
+        <input type="text" id="user"><br> 
+        <label for="pass">Password
+        </label><br>
+        <input type="password" id="pass"> <br><br>
+        <button type="submit" name="login">Login</button>
+    </form>
+</body>
+</html>
